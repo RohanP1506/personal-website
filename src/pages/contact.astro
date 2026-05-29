@@ -1,82 +1,151 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import Footer from '../components/Footer.astro';
+import Layout from "../layouts/Layout.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
-  <main class="min-h-screen p-6 md:p-12 lg:p-16 max-w-4xl mx-auto flex flex-col justify-center">
-    
-    <header class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6">
+  <main
+    class="min-h-screen p-6 md:p-12 lg:p-16 max-w-4xl mx-auto flex flex-col justify-center"
+  >
+    <header
+      class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6"
+    >
       <div>
-        <h1 class="text-3xl font-bold tracking-tight text-theme-text font-mono">COMM_CHANNELS</h1>
-        <p class="text-theme-muted text-sm font-mono mt-1">// Send me a message!</p>
+        <h1 class="text-3xl font-bold tracking-tight text-theme-text font-mono">
+          COMM_CHANNELS
+        </h1>
+        <p class="text-theme-muted text-sm font-mono mt-1">
+          // Send me a message!
+        </p>
       </div>
-      
+
       <div class="flex flex-wrap items-center gap-6">
         <nav class="flex gap-6 text-sm font-mono text-theme-muted">
-          <a href="/" class="hover:text-theme-accent transition-colors">&lt;-- Return_To_Root</a>
-          <a href="/projects" class="hover:text-theme-accent transition-colors">./projects</a>
-          <a href="/about" class="hover:text-theme-accent transition-colors">./about</a>
+          <a href="/" class="hover:text-theme-accent transition-colors"
+            >&lt;-- Return_To_Root</a
+          >
+          <a href="/projects" class="hover:text-theme-accent transition-colors"
+            >./projects</a
+          >
+          <a href="/about" class="hover:text-theme-accent transition-colors"
+            >./about</a
+          >
         </nav>
-        
+
         <ThemeToggle />
       </div>
     </header>
 
-    <div class="mb-8 p-4 bg-theme-card-bg/50 border border-theme-border rounded-xl">
+    <div
+      class="mb-8 p-4 bg-theme-card-bg/50 border border-theme-border rounded-xl"
+    >
       <p class="text-sm text-theme-text font-mono leading-relaxed">
-        Want to get in touch? Message me on 
-        <a href="https://linkedin.com/in/rohanp06" target="_blank" rel="noopener noreferrer" class="text-theme-accent hover:underline">LinkedIn</a> 
-        or email me at 
-        <a href="mailto:rohanapandit1506@gmail.com" class="text-theme-accent hover:underline">rohanapandit1506@gmail.com</a>. 
-        You can also send me a message directly from here using the box below.
+        Want to get in touch? Message me on
+        <a
+          href="https://linkedin.com/in/rohanp06"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-theme-accent hover:underline">LinkedIn</a
+        >
+        or email me at
+        <a
+          href="mailto:rohanapandit1506@gmail.com"
+          class="text-theme-accent hover:underline"
+          >rohanapandit1506@gmail.com</a
+        >. You can also send me a message directly from here using the box
+        below.
       </p>
     </div>
 
-    <div class="bg-theme-card-bg border border-theme-border rounded-2xl p-8 shadow-sm">
-      <div class="flex justify-between items-center border-b border-theme-border pb-4 mb-6">
-        <span class="text-xs font-mono text-theme-muted uppercase tracking-wider">// SIGNAL_ENCRYPTION_EMULATOR</span>
-        <span class="text-[10px] font-mono bg-theme-accent-bg text-theme-accent border border-theme-accent/20 px-2 py-0.5 rounded flex items-center gap-1.5 select-none font-bold">
-          <span class="w-1.5 h-1.5 rounded-full bg-theme-accent animate-ping"></span>
+    <div
+      class="bg-theme-card-bg border border-theme-border rounded-2xl p-8 shadow-sm"
+    >
+      <div
+        class="flex justify-between items-center border-b border-theme-border pb-4 mb-6"
+      >
+        <span
+          class="text-xs font-mono text-theme-muted uppercase tracking-wider"
+          >// SIGNAL_ENCRYPTION_EMULATOR</span
+        >
+        <span
+          class="text-[10px] font-mono bg-theme-accent-bg text-theme-accent border border-theme-accent/20 px-2 py-0.5 rounded flex items-center gap-1.5 select-none font-bold"
+        >
+          <span class="w-1.5 h-1.5 rounded-full bg-theme-accent animate-ping"
+          ></span>
           READY
         </span>
       </div>
 
       <form class="space-y-6">
         <div>
-          <label class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none">
+          <label
+            class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none"
+          >
+            // SENDER_NAME
+          </label>
+          <input
+            type="text"
+            name="name"
+            placeholder="SENDER_NAME"
+            class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors placeholder:text-theme-muted/40"
+            required
+          />
+        </div>
+        <div>
+          <label
+            class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none"
+          >
             // SENDER_IDENTIFIER (YOUR EMAIL)
           </label>
-          <input 
+          <input
             type="email"
             name="email"
-            placeholder="anonymous_node"
+            placeholder="your-email@example.com"
             class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors placeholder:text-theme-muted/40"
             required
           />
         </div>
 
         <div>
-          <label class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none">
+          <label
+            class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none"
+          >
+            // TRANSMISSION_SUBJECT
+          </label>
+          <input
+            type="text"
+            name="subject"
+            placeholder="TRANSMISSION_SUBJECT"
+            class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors placeholder:text-theme-muted/40"
+            required
+          />
+        </div>
+
+        <div>
+          <label
+            class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none"
+          >
             // PAYLOAD_DATA (YOUR MESSAGE)
           </label>
           <textarea
             name="message"
             rows="6"
-            placeholder="Type transmission details here..."
+            placeholder="TYPE_MESSAGE..."
             class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors resize-none placeholder:text-theme-muted/40"
-            required
-          ></textarea>
+            required></textarea>
         </div>
 
-        <div id="status-display" class="pt-4 border-t border-theme-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div
+          id="status-display"
+          class="pt-4 border-t border-theme-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+        >
           <div class="text-[11px] font-mono text-theme-muted select-none">
             <span id="status-text">STATUS: STANDBY // PACKET_COUNT: 0</span>
           </div>
-          
-          <button 
-            type="submit" 
+
+          <button
+            type="submit"
             class="px-5 py-2.5 bg-theme-accent-bg border border-theme-accent text-theme-accent font-mono text-xs rounded-xl font-bold hover:bg-theme-accent hover:text-theme-bg transition-all duration-200 shadow-sm tracking-wide shrink-0"
           >
             TRANSMIT_PACKET
@@ -100,11 +169,17 @@ import Footer from '../components/Footer.astro';
     if (statusText) statusText.textContent = 'STATUS: SENDING...';
 
     const formData = new FormData(form);
+    
+    // Converting FormData to a plain object for the API request
+    const payload = Object.fromEntries(formData.entries());
 
     try {
       const response = await fetch('/api/contact.json', {
         method: 'POST',
-        body: formData,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(payload),
       });
 
       const result = await response.json();
@@ -126,7 +201,9 @@ import Footer from '../components/Footer.astro';
 
     // Reset to standby after 3 seconds
     setTimeout(() => {
-      if (statusText) statusText.textContent = 'STATUS: STANDBY // PACKET_COUNT: 0';
+      if (statusText) {
+        statusText.textContent = 'STATUS: STANDBY // PACKET_COUNT: 0';
+      }
     }, 3000);
   });
 
