@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <main class="min-h-screen p-6 md:p-12 lg:p-16 max-w-4xl mx-auto flex flex-col justify-center">
+    
+    <header class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-theme-text font-mono">COMM_CHANNELS</h1>
+        <p class="text-theme-muted text-sm font-mono mt-1">// Send me a message!</p>
+      </div>
+      
+      <div class="flex flex-wrap items-center gap-6">
+        <nav class="flex gap-6 text-sm font-mono text-theme-muted">
+          <a href="/" class="hover:text-theme-accent transition-colors">&lt;-- Return_To_Root</a>
+          <a href="/projects" class="hover:text-theme-accent transition-colors">./projects</a>
+          <a href="/about" class="hover:text-theme-accent transition-colors">./about</a>
+        </nav>
+        
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <div class="mb-8 p-4 bg-theme-card-bg/50 border border-theme-border rounded-xl">
+      <p class="text-sm text-theme-text font-mono leading-relaxed">
+        Want to get in touch? Message me on 
+        <a href="https://linkedin.com/in/rohanp06" target="_blank" rel="noopener noreferrer" class="text-theme-accent hover:underline">LinkedIn</a> 
+        or email me at 
+        <a href="mailto:rohanapandit1506@gmail.com" class="text-theme-accent hover:underline">rohanapandit1506@gmail.com</a>. 
+        You can also send me a message directly from here using the box below.
+      </p>
+    </div>
+
+    <div class="bg-theme-card-bg border border-theme-border rounded-2xl p-8 shadow-sm">
+      <div class="flex justify-between items-center border-b border-theme-border pb-4 mb-6">
+        <span class="text-xs font-mono text-theme-muted uppercase tracking-wider">// SIGNAL_ENCRYPTION_EMULATOR</span>
+        <span class="text-[10px] font-mono bg-theme-accent-bg text-theme-accent border border-theme-accent/20 px-2 py-0.5 rounded flex items-center gap-1.5 select-none font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-theme-accent animate-ping"></span>
+          READY
+        </span>
+      </div>
+
+      <form class="space-y-6">
+        <div>
+          <label class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none">
+            // SENDER_IDENTIFIER (YOUR EMAIL)
+          </label>
+          <input 
+            type="email"
+            name="email"
+            placeholder="anonymous_node"
+            class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors placeholder:text-theme-muted/40"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-mono text-theme-muted uppercase tracking-wide mb-2 select-none">
+            // PAYLOAD_DATA (YOUR MESSAGE)
+          </label>
+          <textarea
+            name="messsage"
+            rows="6"
+            placeholder="Type transmission details here..."
+            class="w-full font-mono text-sm bg-theme-bg text-theme-text border border-theme-border rounded-xl px-4 py-3.5 focus:outline-none focus:border-theme-accent transition-colors resize-none placeholder:text-theme-muted/40"
+            required
+          ></textarea>
+        </div>
+
+        <div id="status-display" class="pt-4 border-t border-theme-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div class="text-[11px] font-mono text-theme-muted select-none">
+            <span id="status-text">STATUS: STANDBY // PACKET_COUNT: 0</span>
+          </div>
+          
+          <button 
+            type="submit" 
+            class="px-5 py-2.5 bg-theme-accent-bg border border-theme-accent text-theme-accent font-mono text-xs rounded-xl font-bold hover:bg-theme-accent hover:text-theme-bg transition-all duration-200 shadow-sm tracking-wide shrink-0"
+          >
+            TRANSMIT_PACKET
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.querySelector('form') as HTMLFormElement;
+  const statusText = document.getElementById('status-text');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // UI Update: Transition to sending
+    if (statusText) statusText.textContent = 'STATUS: SENDING...';
+
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch('/api/contact.json', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // Successful transmission
+        if (statusText) statusText.textContent = 'STATUS: SENT! // SUCCESS';
+        form.reset(); 
+      } else {
+        // Server responded with an error
+        console.error(result.error);
+        if (statusText) statusText.textContent = 'STATUS: ERROR // CHECK CONSOLE';
+      }
+    } catch (err) {
+      // Network or other fetch errors
+      console.error('Transmission failed:', err);
+      if (statusText) statusText.textContent = 'STATUS: TRANSMISSION_FAILURE';
+    }
+
+    // Reset to standby after 3 seconds
+    setTimeout(() => {
+      if (statusText) statusText.textContent = 'STATUS: STANDBY // PACKET_COUNT: 0';
+    }, 3000);
+  });
+
+  // --- EXISTING FILTER LOGIC ---
+  const filters = document.querySelectorAll('.filter-btn') as NodeListOf<HTMLButtonElement>;
+  const cards = document.querySelectorAll('.project-card') as NodeListOf<HTMLDivElement>;
+
+  function clearActive() {
+    filters.forEach(btn => {
+      btn.style.backgroundColor = 'transparent';
+      btn.style.borderColor = 'transparent';
+      btn.style.color = 'var(--color-theme-muted)';
+    });
+  }
+
+  filters.forEach(button => {
+    button.addEventListener('click', () => {
+      const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
+      const accentBg = getComputedStyle(document.documentElement).getPropertyValue('--color-accent-bg').trim();
+      clearActive();
+      button.style.backgroundColor = accentBg;
+      button.style.borderColor = accentColor;
+      button.style.color = accentColor;
+      const target = button.getAttribute('data-target');
+      cards.forEach(card => {
+        const cardType = card.getAttribute('data-type');
+        if (target === 'all' || cardType === target) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  const defaultBtn = document.querySelector('[data-target="all"]') as HTMLButtonElement | null;
+  if (defaultBtn) defaultBtn.click();
+</script>

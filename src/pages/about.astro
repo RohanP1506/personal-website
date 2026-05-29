@@ -1,0 +1,331 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
+import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
+---
+
+<Layout>
+  <main
+    class="min-h-screen p-6 md:p-12 lg:p-16 max-w-7xl mx-auto flex flex-col justify-center"
+  >
+    <header
+      class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6"
+    >
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-theme-text font-mono">
+          BIOGRAPHICAL_IDENTITY
+        </h1>
+        <p class="text-theme-muted text-sm font-mono mt-1">
+          // Personal files and academic logs.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <nav class="flex gap-6 text-sm font-mono text-theme-muted">
+          <a href="/" class="hover:text-theme-accent transition-colors"
+            >&lt;-- Return_To_Root</a
+          >
+          <a href="/projects" class="hover:text-theme-accent transition-colors"
+            >./projects</a
+          >
+          <a href="/contact" class="hover:text-theme-accent transition-colors"
+            >./contact</a
+          >
+        </nav>
+
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div
+        class="lg:col-span-2 bg-theme-card-bg border border-theme-border rounded-2xl p-8 md:p-10 shadow-sm"
+      >
+        <div class="flex flex-col sm:flex-row items-center gap-6 mb-8">
+          <div
+            class="w-32 h-32 rounded-full overflow-hidden border-2 border-theme-accent p-1 flex-shrink-0"
+          >
+            <img
+              src="/me.png"
+              alt="Rohan Pandit"
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+
+          <div>
+            <div
+              class="text-xs font-mono text-theme-accent mb-2 tracking-wider flex items-center gap-2"
+            >
+              <span
+                class="inline-block w-2 h-2 rounded-full bg-theme-accent animate-pulse"
+              ></span>
+              // INTEL_SUMMARY
+            </div>
+            <p class="text-2xl leading-relaxed font-bold text-theme-text">
+              Hello, I'm <span
+                id="typed-name"
+                class="font-mono text-theme-accent"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-6 text-theme-muted">
+          <p class="leading-relaxed">
+            I'm a computer science student based in College Station, TX with a
+            focus on <span class="text-theme-accent">Blue Teaming</span> and <span
+              class="text-theme-accent">IoT/Hardware Security.</span
+            > I've been coding since high school, and since then, I've gotten really
+            interested in how high level code works under the hood, like in <span
+              class="text-theme-accent">OS development</span
+            > and <span class="text-theme-accent"
+              >cloud infrastructure security.</span
+            > I like looking at things from the ground up, and in my opinion, security
+            is something that needs to be baked inside of a system, not something
+            to add after a product is finished.
+          </p>
+          <p class="leading-relaxed">
+            When I'm not in class, I'm involved in
+            <a
+              href="https://www.aggiecodingclub.com/"
+              class="text-theme-accent inline-flex items-center hover:underline"
+            >
+              Aggie Coding Club
+              <ExternalLinkIcon />
+            </a>
+            as a project lead, and the <a
+              href="https://cybr.club/"
+              class="text-theme-accent inline-flex items-center hover:underline"
+              >Texas A&M Cybersecurity Club.
+              <ExternalLinkIcon />
+            </a> You might also find me playing Rocket League Sideswipe, burning things
+            in the kitchen, or listening to music.
+          </p>
+        </div>
+
+        <div
+          class="mt-12 pt-6 border-t border-theme-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-theme-bg/40 -mx-8 -mb-8 p-8 rounded-b-2xl"
+        >
+          <div>
+            <h3 class="text-sm font-bold font-mono text-theme-text">
+              ROHAN.EXE
+            </h3>
+            <p class="text-xs text-theme-muted font-mono mt-0.5">
+              Comprehensive academic and professional history logs.
+            </p>
+          </div>
+          <a
+            href="/resume.pdf"
+            download
+            class="px-5 py-2.5 bg-theme-accent-bg border border-theme-accent text-theme-accent font-mono text-xs rounded-xl font-bold hover:bg-theme-accent hover:text-theme-bg transition-all duration-200 shadow-sm tracking-wide shrink-0"
+          >
+            DOWNLOAD_RESUME
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="bg-theme-card-bg border border-theme-border rounded-2xl p-8 font-mono shadow-sm"
+      >
+        <div
+          class="text-xs text-theme-muted tracking-wider border-b border-theme-border pb-4 mb-6 uppercase select-none"
+        >
+          // SYSTEM_SPEC_METADATA
+        </div>
+
+        <div class="space-y-4">
+          <button
+            class="meta-btn w-full text-left group border border-transparent rounded-xl p-3 transition-all duration-200 hover:bg-theme-accent-bg hover:border-theme-accent/20 cursor-pointer block"
+            data-target="tamu"
+          >
+            <div
+              class="text-[10px] text-theme-muted uppercase tracking-wider mb-1 group-hover:text-theme-accent transition-colors btn-title"
+            >
+              01_INSTITUTION
+            </div>
+            <div class="text-sm font-bold text-theme-text btn-value">
+              Texas A&M University
+            </div>
+          </button>
+
+          <button
+            class="meta-btn w-full text-left group border border-transparent rounded-xl p-3 transition-all duration-200 hover:bg-theme-accent-bg hover:border-theme-accent/20 cursor-pointer block"
+            data-target="cyber"
+          >
+            <div
+              class="text-[10px] text-theme-muted uppercase tracking-wider mb-1 group-hover:text-theme-accent transition-colors btn-title"
+            >
+              02_FOCUS
+            </div>
+            <div class="text-sm font-bold text-theme-text btn-value">
+              Cybersecurity Minor
+            </div>
+          </button>
+
+          <button
+            class="meta-btn w-full text-left group border border-transparent rounded-xl p-3 transition-all duration-200 hover:bg-theme-accent-bg hover:border-theme-accent/20 cursor-pointer block"
+            data-target="robotics"
+          >
+            <div
+              class="text-[10px] text-theme-muted uppercase tracking-wider mb-1 group-hover:text-theme-accent transition-colors btn-title"
+            >
+              03_LEGACY (Current/Previous Positions)
+            </div>
+            <div class="text-sm font-bold text-theme-text btn-value">
+              Robotics Lead Dev
+            </div>
+          </button>
+        </div>
+
+        <div
+          class="mt-8 bg-theme-bg/90 border border-theme-border rounded-xl p-4 text-[11px] flex flex-col justify-between min-h-[160px]"
+        >
+          <div
+            class="overflow-y-auto max-h-[140px] pr-1 space-y-3 scrollbar-thin scrollbar-thumb-theme-border"
+            id="terminal-scroll-area"
+          >
+            <p class="text-theme-accent font-bold select-none">
+              // Diagnostic console active...
+            </p>
+            <div id="diagnostic-output" class="space-y-3">
+              <p class="text-theme-muted/80">
+                Select a metadata class descriptor above to run runtime
+                environment records.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="mt-3 pt-2 border-t border-theme-border/40 flex justify-between items-center text-[9px] text-theme-muted/70 select-none"
+          >
+            <div class="flex items-center gap-1">
+              <span class="text-theme-accent font-bold">user:~$</span>
+              <span
+                class="animate-pulse bg-theme-text/80 h-3 w-1 inline-block align-middle"
+              ></span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span>SECURE</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-theme-accent"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  function startTypingAnimation() {
+    const nameElement = document.getElementById("typed-name");
+    if (!nameElement) return;
+
+    const text = "Rohan Pandit!";
+    let index = 0;
+
+    // Reset the content to empty before starting
+    nameElement.innerHTML = "";
+
+    function type() {
+      const el = document.getElementById("typed-name");
+      if (!el) return;
+      if (index < text.length) {
+        el.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(type, 100);
+      } else {
+        el.insertAdjacentHTML(
+          "beforeend",
+          '<span class="animate-pulse text-emerald-500 dark:text-emerald-400 ml-0.5">_</span>',
+        );
+      }
+    }
+    type();
+  }
+
+  function initAboutFilters() {
+    // ... (Your existing filter logic stays the same) ...
+    const buttons = document.querySelectorAll(
+      ".meta-btn",
+    ) as NodeListOf<HTMLButtonElement>;
+    const outputContainer = document.getElementById("diagnostic-output");
+    const scrollContainer = document.getElementById("terminal-scroll-area");
+
+    if (!buttons.length || !outputContainer) return;
+
+    const telemetryLogs: Record<string, string[]> = {
+      tamu: [
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Major: Computer Science',
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Status: Sophomore',
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Honors: President\'s Endowed/National Merit Scholar',
+      ],
+      cyber: [
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Track: Engineering',
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Certifications: Coming soon...',
+      ],
+      robotics: [
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Tenure: 2 Years Lead Programmer, FIRST Robotics',
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Work: Autonomous Pathfollowing, Robot OS Development',
+        '<span class="text-emerald-500 dark:text-emerald-400">&gt;</span> Recognition: Innovation in Control Award, Autonomous Award',
+      ],
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.getAttribute("data-target");
+        if (!target || !telemetryLogs[target]) return;
+
+        buttons.forEach((b) => {
+          b.classList.remove("bg-theme-accent-bg", "border-theme-accent/30");
+          b.classList.add("border-transparent");
+          const title = b.querySelector(".btn-title");
+          const value = b.querySelector(".btn-value");
+          if (title) title.classList.remove("text-theme-accent");
+          if (value)
+            value.className = "text-sm font-bold text-theme-text btn-value";
+        });
+
+        button.classList.remove("border-transparent");
+        button.classList.add("bg-theme-accent-bg", "border-theme-accent/30");
+
+        const activeTitle = button.querySelector(".btn-title");
+        const activeValue = button.querySelector(".btn-value");
+        if (activeTitle) activeTitle.classList.add("text-theme-accent");
+        if (activeValue)
+          activeValue.className =
+            "text-sm font-bold text-theme-accent btn-value";
+
+        outputContainer.innerHTML = "";
+        const logBlock = document.createElement("div");
+        logBlock.className =
+          "space-y-1 border-l border-theme-accent/20 pl-2 opacity-0 animate-[fadeIn_0.15s_ease-out_forwards]";
+
+        const cmdEcho = document.createElement("p");
+        cmdEcho.className = "text-theme-accent font-medium text-[10px] mb-1";
+        cmdEcho.innerHTML = `<span class="text-theme-muted font-normal">user:~$</span> ./fetch_${target}_metadata.sh`;
+        logBlock.appendChild(cmdEcho);
+
+        telemetryLogs[target].forEach((lineText) => {
+          const p = document.createElement("p");
+          p.className = "font-mono text-theme-text/90 text-[11px]";
+          p.innerHTML = lineText;
+          logBlock.appendChild(p);
+        });
+
+        outputContainer.appendChild(logBlock);
+        if (scrollContainer) scrollContainer.scrollTop = 0;
+      });
+    });
+  }
+
+  // Bind execution
+  // No sessionStorage check means this runs every time the page loads/navigates
+  startTypingAnimation();
+  initAboutFilters();
+
+  document.addEventListener("astro:after-swap", () => {
+    startTypingAnimation();
+    initAboutFilters();
+  });
+</script>

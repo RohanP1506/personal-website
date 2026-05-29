@@ -1,0 +1,84 @@
+---
+import '../styles/global.css'
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Rohan Pandit</title>
+    <script is:inline>
+    // Reads the persisted theme state from localStorage
+    const savedTheme = localStorage.getItem('site_theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+	</head>
+	<body class="bg-theme-bg text-theme-text font-sans antialiased selection:bg-theme-accent/30 selection:text-theme-accent">
+    <canvas id="hex-grid-canvas" class="fixed inset-0 pointer-events-none -z-10"></canvas>
+		<slot />
+		<script>
+  const canvas = document.getElementById('hex-grid-canvas') as HTMLCanvasElement;
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const fontSize = 10;
+      const hexChars = '0123456789ABCDEF';
+      let columns = 0, rows = 0, grid: string[][] = [];
+
+      function getRandomHexPair() {
+        return hexChars[Math.floor(Math.random() * 16)] + hexChars[Math.floor(Math.random() * 16)];
+      }
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.ceil(canvas.width / (fontSize * 4));
+        rows = Math.ceil(canvas.height / (fontSize * 2));
+        grid = [];
+        for (let r = 0; r < rows; r++) {
+          grid[r] = [];
+          for (let c = 0; c < columns; c++) grid[r][c] = getRandomHexPair();
+        }
+      }
+
+      function drawHexGrid() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.font = `${fontSize}px monospace`;
+        
+        // Dynamically sample CSS custom variables
+        const computedAccent = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
+        // Updated condition to be more robust
+        ctx.fillStyle = (computedAccent === '#ef4444' || computedAccent === '239 68 68') 
+          ? 'rgba(239, 68, 68, 0.3)' 
+          : 'rgba(71, 85, 105, 0.3)';
+          
+        ctx.textBaseline = 'top';
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < columns; c++) {
+            if (Math.random() < 0.1) grid[r][c] = getRandomHexPair();
+            ctx.fillText(grid[r][c], c * fontSize * 4, r * fontSize * 2);
+          }
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      setInterval(drawHexGrid, 50);
+
+      // --- ADD THIS OBSERVER ---
+      // This forces an immediate re-draw when the 'data-theme' attribute changes
+      const observer = new MutationObserver(drawHexGrid);
+      observer.observe(document.documentElement, { 
+        attributes: true, 
+        attributeFilter: ['data-theme'] 
+      });
+    }
+  }
+</script>
+	</body>
+</html>

@@ -1,0 +1,813 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+import ThemeToggle from "../components/ThemeToggle.astro";
+
+import Footer from "../components/Footer.astro";
+
+import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
+---
+
+<Layout>
+  <div
+    id="security-gate"
+    class="hidden fixed inset-0 bg-theme-bg flex flex-col items-center justify-center p-4 z-50 font-mono select-none transition-all duration-700 ease-in-out"
+  >
+    <div
+      class="max-w-md w-full border border-theme-border bg-theme-card-bg rounded-2xl p-6 shadow-2xl relative overflow-hidden group hover:border-theme-accent/20 transition-colors"
+    >
+      <div
+        class="flex items-center justify-between border-b border-theme-border pb-3 mb-6 text-xs text-theme-muted"
+      >
+        <span>CRITICAL_WALL_v1.0.4</span>
+
+        <span class="text-theme-accent font-bold animate-pulse"
+          >!! ACCESS_RESTRICTED !!</span
+        >
+      </div>
+
+      <div id="gate-initial-ui" class="text-center py-8">
+        <p class="text-theme-text text-sm mb-6 leading-relaxed">
+          Establish secure terminal linkage to initialize portfolio profile
+          modules.
+        </p>
+
+        <button
+          id="initialize-terminal-btn"
+          class="px-6 py-3 bg-theme-accent-bg border border-theme-accent/30 text-theme-accent font-bold text-sm rounded-xl hover:bg-theme-accent hover:text-theme-bg transition-all duration-300 shadow-[0_0_20px_var(--color-accent-bg)] active:scale-95 cursor-pointer"
+        >
+          INITIALIZE_SHELL_LINK
+        </button>
+      </div>
+
+      <div id="gate-terminal-ui" class="hidden text-xs space-y-4">
+        <div
+          class="bg-theme-bg border border-theme-border p-4 rounded-xl min-h-[140px] text-theme-text space-y-1.5 font-mono overflow-y-auto max-h-48"
+          id="gate-output"
+        >
+          <p class="text-theme-muted">// Handshake pipeline open.</p>
+
+          <p class="text-amber-600 dark:text-amber-500 animate-pulse font-bold">
+            [WARN] Identity unverified. System firewall active.
+          </p>
+
+          <p class="text-theme-text">
+            Directive: Run '<span class="text-theme-accent font-bold"
+              >net_scan</span
+            >' to map local network gates.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 border-t border-theme-border pt-3">
+          <span class="text-theme-accent font-bold">sec_gate:~#</span>
+
+          <input
+            type="text"
+            id="gate-input"
+            class="flex-grow bg-transparent text-theme-text outline-none border-none p-0 focus:ring-0 caret-theme-accent"
+            placeholder=""
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="portfolio-content"
+    class="hidden opacity-0 transition-opacity duration-1000 ease-in-out"
+  >
+    <main
+      class="min-h-screen p-6 md:p-12 lg:p-16 max-w-7xl mx-auto flex flex-col justify-center"
+    >
+      <header
+        class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6"
+      >
+        <div>
+          <h1
+            id="main-header-text"
+            class="text-3xl font-bold tracking-tight text-theme-text font-mono"
+          >
+            LOGIN: <span id="auth-status-span" class="text-theme-accent"
+              >SUCCESS</span
+            >
+          </h1>
+
+          <a
+            href="https://discord.com/users/892397891505782877"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-theme-muted text-sm font-mono mt-1 flex items-center gap-2 hover:text-theme-accent transition-colors"
+          >
+            <span
+              id="discord-status-light"
+              class="inline-block w-2 h-2 rounded-full bg-gray-500 animate-pulse transition-all duration-300"
+            ></span>
+
+            <span id="discord-status-text">
+              STATUS: LOADING // DISCORD_LINK
+            </span>
+            <ExternalLinkIcon />
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <nav class="flex gap-6 text-sm font-mono text-theme-muted">
+            <a
+              href="/projects"
+              class="hover:text-theme-accent transition-colors">./projects</a
+            >
+
+            <a href="/about" class="hover:text-theme-accent transition-colors"
+              >./about</a
+            >
+
+            <a href="/contact" class="hover:text-theme-accent transition-colors"
+              >./contact</a
+            >
+          </nav>
+
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          class="md:col-span-2 bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 flex flex-col justify-between group"
+        >
+          <div>
+            <div
+              class="text-xs font-mono text-theme-accent mb-4 tracking-widest"
+            >
+              // MISSION_MANIFEST
+            </div>
+
+            <h2 class="text-2xl font-bold text-theme-text mb-4 tracking-tight">
+              Hi, I'm <span class="text-theme-accent">Rohan!</span>
+            </h2>
+
+            <p class="text-theme-text leading-relaxed text-sm mb-6">
+              I'm a computer science student with a passion for <span
+                class="text-theme-accent">Cybersecurity</span
+              >
+
+              and <span class="text-theme-accent">Embedded Systems.</span> I'm looking
+              for cyber-related internships for Summer 2027. Feel free to <a
+                href="/contact"
+                class="text-theme-accent hover:underline">contact me!</a
+              >
+            </p>
+
+            <div class="flex gap-4 items-center">
+              <a
+                href="https://github.com/RohanP1506"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-theme-muted hover:text-theme-accent transition-colors"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </a>
+
+              <a
+                href="https://linkedin.com/in/rohanp06"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-theme-muted hover:text-theme-accent transition-colors"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                    clip-rule="evenodd"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-theme-card-bg border border-theme-border rounded-2xl p-6 hover:border-theme-accent/20 transition-all duration-300 font-mono text-xs flex flex-col justify-between min-h-[340px] cursor-text"
+          id="dashboard-terminal-card"
+        >
+          <div>
+            <div
+              class="text-theme-muted uppercase tracking-wider mb-4 flex justify-between items-center select-none"
+            >
+              <span>// ENV_TELEMETRY_LOGS</span>
+
+              <span
+                class="text-[10px] bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >SHELL_v2.2</span
+              >
+            </div>
+
+            <div
+              id="dash-terminal-output"
+              class="space-y-1.5 text-theme-text max-h-56 overflow-y-auto pr-1 selection:bg-theme-accent/30"
+            >
+              <p>
+                <span class="text-theme-accent">></span> ARCH: CORE_NODE_v4.0_V4
+              </p>
+
+              <p>
+                <span class="text-theme-accent">></span> COMPILER: CLANG_STRICT_WERR
+              </p>
+
+              <p>
+                <span class="text-theme-accent">></span> SYSTEM CLEARANCE STATUS:
+                VERIFIED
+              </p>
+
+              <p class="text-theme-muted">
+                Type 'help' to review structural command listings.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-theme-border">
+            <div
+              class="flex items-center gap-2 text-theme-muted focus-within:text-theme-accent transition-colors"
+            >
+              <span class="text-theme-accent font-bold whitespace-nowrap"
+                >user:~$</span
+              >
+
+              <input
+                type="text"
+                id="dash-terminal-input"
+                class="flex-grow bg-transparent text-theme-text outline-none border-none p-0 focus:ring-0 text-xs font-mono caret-theme-accent"
+                placeholder="Type 'help'..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div
+              class="mt-3 flex justify-between items-center text-[10px] text-theme-muted pt-2 border-t border-dashed border-theme-border/50 select-none"
+            >
+              <span>SEC_STATUS: SECURE</span>
+
+              <span
+                class="flex items-center gap-1.5 text-theme-accent font-bold"
+              >
+                <span
+                  class="inline-block w-1.5 h-1.5 rounded-full bg-theme-accent animate-pulse"
+                ></span>
+
+                ONLINE
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="mt-16 border-t border-theme-border pt-12">
+        <h3 class="text-theme-muted font-mono text-sm mb-6">
+          // GIT_CONTRIBUTION_ACTIVITY
+        </h3>
+
+        <div
+          class="bg-theme-card-bg border border-theme-border rounded-2xl p-4 overflow-hidden flex justify-center"
+        >
+          <iframe
+            src="https://ghchart.rshah.org/RohanP1506"
+            title="GitHub Contributions"
+            class="w-full max-w-4xl h-auto"
+            style="min-height: 150px;"
+          >
+          </iframe>
+        </div>
+
+        <p class="text-theme-muted text-[10px] font-mono mt-2 text-right">
+          DATA_STREAM: GITHUB_API_V3
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script is:inline>
+  function getSessionDuration() {
+    const startTime = parseInt(
+      sessionStorage.getItem("start_time") || Date.now().toString(),
+    );
+    const secondsElapsed = Math.floor((Date.now() - startTime) / 1000);
+    const mins = Math.floor(secondsElapsed / 60);
+    const secs = secondsElapsed % 60;
+    return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  }
+
+  function applyHackedState() {
+    const statusSpan = document.getElementById("auth-status-span");
+    const toggleBtn = document.getElementById("theme-toggle-btn");
+    const currentTheme = localStorage.getItem("site_theme");
+
+    if (currentTheme === "hacked") {
+      // Apply HACKED state
+      document.documentElement.setAttribute("data-theme", "hacked");
+      if (statusSpan) statusSpan.innerText = "HACKED";
+      if (toggleBtn) {
+        toggleBtn.innerText = "SYS_THEME: HACKED_MODE";
+        toggleBtn.classList.add("text-red-500", "border-red-500");
+      }
+    } else {
+      // Reset to NORMAL state (Light/Dark)
+      const activeTheme = currentTheme || "dark";
+      document.documentElement.setAttribute("data-theme", activeTheme);
+
+      // FIX: Explicitly reset the text
+      if (statusSpan) statusSpan.innerText = "SUCCESS";
+
+      if (toggleBtn) {
+        toggleBtn.classList.remove("text-red-500", "border-red-500");
+        toggleBtn.innerText = `SYS_THEME: ${activeTheme.toUpperCase()}_MODE`;
+      }
+    }
+  }
+
+  function runBootSequence() {
+    const dashOutput = document.getElementById("dash-terminal-output");
+
+    if (!dashOutput) return;
+
+    dashOutput.innerHTML = "";
+
+    const bootLines = [
+      "INITIALIZING QUANTUM CORE RING... [OK]",
+
+      "ALLOCATING VIRTUAL MEMORY ARENA... [OK]",
+
+      "LOADING ENCRYPTION SUBSYSTEMS... [OK]",
+
+      "SATELLITE HANDSHAKE LINK ESTABLISHED.",
+    ];
+
+    bootLines.forEach((line, index) => {
+      setTimeout(() => {
+        const p = document.createElement("p");
+
+        p.className = "text-theme-accent font-mono text-xs";
+
+        p.innerText = `> ${line}`;
+
+        dashOutput.appendChild(p);
+
+        dashOutput.scrollTop = dashOutput.scrollHeight;
+      }, index * 600);
+    });
+  }
+
+  function setupSecurityGate() {
+    const initBtn = document.getElementById("initialize-terminal-btn");
+
+    const initialUi = document.getElementById("gate-initial-ui");
+
+    const terminalUi = document.getElementById("gate-terminal-ui");
+
+    const gateInput = document.getElementById("gate-input");
+
+    const gateOutput = document.getElementById("gate-output");
+
+    const securityGate = document.getElementById("security-gate");
+
+    const portfolioContent = document.getElementById("portfolio-content");
+
+    let authStage = "SCAN";
+
+    if (!securityGate || !portfolioContent) return;
+
+    if (sessionStorage.getItem("sys_clearance") === "granted") {
+      securityGate.classList.add("hidden");
+
+      portfolioContent.classList.remove("hidden", "opacity-0");
+
+      portfolioContent.classList.add("opacity-100");
+    } else {
+      securityGate.classList.remove("hidden");
+    }
+
+    if (initBtn && initialUi && terminalUi && gateInput) {
+      initBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        initialUi.classList.add("hidden");
+
+        terminalUi.classList.remove("hidden");
+
+        setTimeout(() => gateInput.focus(), 50);
+      });
+    }
+
+    if (gateInput && gateOutput) {
+      gateInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const command = gateInput.value.trim().toLowerCase();
+
+          if (!command) return;
+
+          const echo = document.createElement("p");
+
+          echo.className = "text-theme-text font-mono mt-1";
+
+          let accentColor = "#10b981";
+
+          try {
+            accentColor =
+              getComputedStyle(document.documentElement)
+                .getPropertyValue("--color-accent")
+                .trim() || "#10b981";
+          } catch (_) {}
+
+          echo.innerHTML = `<span style="color: ${accentColor}">sec_gate:~#</span> ${gateInput.value}`;
+
+          gateOutput.appendChild(echo);
+
+          if (command === "clear") {
+            gateOutput.innerHTML = "";
+
+            gateInput.value = "";
+
+            return;
+          }
+
+          if (authStage === "SCAN") {
+            if (command === "net_scan") {
+              const scanLine1 = document.createElement("p");
+
+              scanLine1.className = "text-theme-muted mt-1";
+
+              scanLine1.innerHTML = "Mapping vectors... [0x3F] [0x9A] [0xBC]";
+
+              gateOutput.appendChild(scanLine1);
+
+              const scanLine2 = document.createElement("p");
+
+              scanLine2.className =
+                "text-amber-600 dark:text-amber-500 font-bold mt-1";
+
+              scanLine2.innerHTML =
+                "[FOUND] Port 4321 listening. Service: CORE_ARCHITECT_SERVICE";
+
+              gateOutput.appendChild(scanLine2);
+
+              const promptNext = document.createElement("p");
+
+              promptNext.className =
+                "text-theme-text mt-2 border-t border-theme-border pt-2 italic";
+
+              promptNext.innerHTML =
+                "Directive: Target port 4321 with command '<span class='text-theme-accent font-bold font-mono'>bypass --force</span>'";
+
+              gateOutput.appendChild(promptNext);
+
+              authStage = "BYPASS";
+            } else {
+              const err = document.createElement("p");
+
+              err.className = "text-red-600 dark:text-red-400 mt-1 font-bold";
+
+              err.innerHTML = `[ERROR] Invalid initialization script. Please execute 'net_scan'.`;
+
+              gateOutput.appendChild(err);
+            }
+          } else if (authStage === "BYPASS") {
+            if (command === "bypass --force") {
+              const successMsg = document.createElement("p");
+
+              successMsg.className = "text-theme-accent font-bold mt-1";
+
+              successMsg.innerHTML =
+                "[SUCCESS] Firewall integrity breached. Executing layout hook...";
+
+              gateOutput.appendChild(successMsg);
+
+              gateInput.setAttribute("disabled", "true");
+
+              sessionStorage.setItem("sys_clearance", "granted");
+
+              setTimeout(() => {
+                securityGate.classList.add(
+                  "opacity-0",
+                  "pointer-events-none",
+                  "scale-105",
+                );
+
+                portfolioContent.classList.remove("hidden");
+
+                runBootSequence();
+
+                setTimeout(() => {
+                  portfolioContent.classList.remove("opacity-0");
+
+                  portfolioContent.classList.add("opacity-100");
+
+                  securityGate.classList.add("hidden");
+                }, 50);
+              }, 1000);
+            } else {
+              const err = document.createElement("p");
+
+              err.className = "text-red-600 dark:text-red-400 mt-1 font-bold";
+
+              err.innerHTML = `[FAULT] Token rejection. Run 'bypass --force'.`;
+
+              gateOutput.appendChild(err);
+            }
+          }
+
+          gateInput.value = "";
+
+          gateOutput.scrollTop = gateOutput.scrollHeight;
+        }
+      });
+    }
+  }
+
+  function setupDashboardTerminal() {
+    const dashInput = document.getElementById("dash-terminal-input");
+
+    const dashOutput = document.getElementById("dash-terminal-output");
+
+    const cardContainer = document.getElementById("dashboard-terminal-card");
+
+    let commandHistory = [];
+
+    let historyIndex = -1;
+
+    if (!dashInput || !dashOutput) return;
+
+    if (cardContainer) {
+      cardContainer.addEventListener("click", () => {
+        if (document.activeElement !== dashInput) dashInput.focus();
+      });
+    }
+
+    dashInput.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+
+        const commands = ["skills", "status", "clear", "help", "hack"];
+
+        const inputVal = dashInput.value.trim().toLowerCase();
+
+        const match = commands.find(
+          (cmd) => cmd.startsWith(inputVal) && inputVal.length > 0,
+        );
+
+        if (match) dashInput.value = match;
+      }
+
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+
+        if (historyIndex < commandHistory.length - 1) {
+          historyIndex++;
+
+          dashInput.value =
+            commandHistory[commandHistory.length - 1 - historyIndex];
+        }
+      }
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+
+        if (historyIndex > 0) {
+          historyIndex--;
+
+          dashInput.value =
+            commandHistory[commandHistory.length - 1 - historyIndex];
+        } else {
+          historyIndex = -1;
+
+          dashInput.value = "";
+        }
+      }
+
+      if (e.key === "Enter") {
+        const inputVal = dashInput.value.trim();
+
+        const command = inputVal.toLowerCase();
+
+        if (!inputVal) return;
+
+        commandHistory.push(inputVal);
+
+        historyIndex = -1;
+
+        const echoLine = document.createElement("p");
+
+        echoLine.className =
+          "text-theme-text font-mono mt-2 border-t border-theme-border/20 pt-1";
+
+        echoLine.innerHTML = `<span class="text-theme-accent">user:~$</span> ${inputVal}`;
+
+        dashOutput.appendChild(echoLine);
+
+        if (command === "clear") {
+          dashOutput.innerHTML = "";
+        } else if (command === "help") {
+          const helpLines = [
+            "System control arrays:",
+
+            '  <span class="text-theme-accent">skills</span>    - Review language and tool frameworks.',
+
+            '  <span class="text-theme-accent">status</span>    - Check systems uptime metrics.',
+
+            '  <span class="text-theme-accent">clear</span>     - Clear console frame outputs.',
+
+            '  <span class="text-theme-accent">hack</span>      - Override system domain.',
+          ];
+
+          helpLines.forEach((text) => {
+            const p = document.createElement("p");
+
+            p.className = "text-theme-text pl-2 mt-0.5 leading-relaxed";
+
+            p.innerHTML = text;
+
+            dashOutput.appendChild(p);
+          });
+        } else if (command === "skills") {
+          const skillLines = [
+            '<span class="text-theme-accent">[Low-Level]</span> C++, C, Memory Mgmt, Linked Lists',
+
+            '<span class="text-theme-accent">[Data/Math]</span> Python, SymPy, Pandas, OpenCV',
+
+            '<span class="text-theme-accent">[Web/Sec]</span>  TypeScript, Next.js, Penetration Testing',
+
+            '<span class="text-theme-accent">[Hardware]</span>  Robotics integration, Mechatronics, Logic Controls',
+          ];
+
+          skillLines.forEach((text) => {
+            const p = document.createElement("p");
+
+            p.className = "text-theme-text pl-2 mt-0.5 font-mono";
+
+            p.innerHTML = text;
+
+            dashOutput.appendChild(p);
+          });
+        } else if (command === "status") {
+          const p = document.createElement("p");
+          p.className =
+            "text-emerald-600 dark:text-emerald-500 font-bold pl-2 mt-0.5";
+          p.id = "status-line";
+          p.innerHTML = `[OK] Session Duration: ${getSessionDuration()} elapsed.`;
+          dashOutput.appendChild(p);
+
+          const timer = setInterval(() => {
+            const el = document.getElementById("status-line");
+            if (el) {
+              el.innerHTML = `[OK] Session Duration: ${getSessionDuration()} elapsed.`;
+            } else {
+              clearInterval(timer);
+            }
+          }, 1000);
+        } else if (command === "hack") {
+          document.documentElement.setAttribute("data-theme", "hacked");
+
+          localStorage.setItem("site_theme", "hacked");
+
+          const statusSpan = document.getElementById("auth-status-span");
+
+          if (statusSpan) statusSpan.innerText = "HACKED";
+
+          const hackMsg = document.createElement("p");
+
+          hackMsg.className = "text-red-500 font-bold pl-2 mt-2 animate-pulse";
+
+          hackMsg.innerHTML =
+            "[CRITICAL] OVERRIDING SYSTEM DOMAIN...<br>[SUCCESS] ROOT ACCESS GRANTED. SYSTEM HACKED.";
+
+          dashOutput.appendChild(hackMsg);
+
+          const toggleBtn = document.getElementById("theme-toggle-btn");
+
+          if (toggleBtn) {
+            toggleBtn.innerText = "SYS_THEME: HACKED_MODE";
+
+            toggleBtn.classList.add("text-red-500", "border-red-500");
+          }
+        } else {
+          const errorLine = document.createElement("p");
+
+          errorLine.className =
+            "text-red-600 dark:text-red-400 font-bold pl-2 mt-0.5";
+
+          errorLine.innerHTML = `[FAULT] Command statement unknown: '${inputVal}'. Type 'help'.`;
+
+          dashOutput.appendChild(errorLine);
+        }
+
+        dashInput.value = "";
+
+        dashOutput.scrollTop = dashOutput.scrollHeight;
+      }
+    });
+  }
+
+  async function setupDiscordPresence() {
+    const statusLight = document.getElementById("discord-status-light");
+
+    const statusText = document.getElementById("discord-status-text");
+
+    if (!statusLight || !statusText) return;
+
+    const USER_ID = "892397891505782877";
+
+    async function fetchPresence() {
+      try {
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${USER_ID}`);
+
+        const json = await res.json();
+
+        const status = json.data.discord_status;
+
+        statusLight.classList.remove(
+          "bg-green-500",
+          "bg-yellow-500",
+          "bg-red-500",
+          "bg-gray-500",
+        );
+
+        switch (status) {
+          case "online":
+            statusLight.classList.add("bg-green-500");
+
+            statusText.innerText = "STATUS: ONLINE // DISCORD";
+
+            break;
+
+          case "idle":
+            statusLight.classList.add("bg-yellow-500");
+
+            statusText.innerText = "STATUS: IDLE // DISCORD";
+
+            break;
+
+          case "dnd":
+            statusLight.classList.add("bg-red-500");
+
+            statusText.innerText = "STATUS: DO_NOT_DISTURB // DISCORD";
+
+            break;
+
+          default:
+            statusLight.classList.add("bg-gray-500");
+
+            statusText.innerText = "STATUS: OFFLINE // DISCORD";
+        }
+      } catch (err) {
+        console.error("Discord presence failed:", err);
+
+        statusLight.classList.add("bg-gray-500");
+
+        statusText.innerText = "STATUS: SIGNAL_LOST // DISCORD";
+      }
+    }
+
+    fetchPresence();
+
+    setInterval(fetchPresence, 10000);
+  }
+
+  // Initialize
+  if (!sessionStorage.getItem("start_time")) {
+    sessionStorage.setItem("start_time", Date.now().toString());
+  }
+  applyHackedState();
+
+  setupSecurityGate();
+
+  setupDashboardTerminal();
+
+  setupDiscordPresence();
+
+  if (sessionStorage.getItem("sys_clearance") === "granted") {
+    runBootSequence();
+  }
+
+  document.addEventListener("astro:after-swap", () => {
+    applyHackedState();
+
+    setupSecurityGate();
+
+    setupDashboardTerminal();
+  });
+</script>

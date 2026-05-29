@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Default & Dark Mode */
+  :root, :root[data-theme="dark"] {
+    --color-bg: #020617;
+    --color-text: #f8fafc;
+    --color-text-muted: #64748b;
+    --color-border: #1e293b;
+    --color-accent: #10b981;
+    --color-accent-bg: rgba(16, 185, 129, 0.05);
+    --color-card-bg: rgba(15, 23, 42, 0.6);
+  }
+
+  /* Light Mode */
+  :root[data-theme="light"] {
+    --color-bg: #f8fafc;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-border: #cbd5e1;
+    --color-accent: #059669;
+    --color-accent-bg: rgba(5, 150, 105, 0.08);
+    --color-card-bg: #ffffff;
+  }
+
+  /* Hacked Mode */
+  :root[data-theme="hacked"] {
+    --color-bg: #1a0202;
+    --color-text: #fecaca;
+    --color-text-muted: #991b1b;
+    --color-border: #7f1d1d;
+    --color-accent: #ef4444;
+    --color-accent-bg: rgba(239, 68, 68, 0.05);
+    --color-card-bg: rgba(20, 3, 3, 0.6);
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* Core mapping hooks for Tailwind configurations */
+@theme {
+  --color-theme-bg: var(--color-bg);
+  --color-theme-text: var(--color-text);
+  --color-theme-muted: var(--color-text-muted);
+  --color-theme-border: var(--color-border);
+  --color-theme-accent: var(--color-accent);
+  --color-theme-accent-bg: var(--color-accent-bg);
+  --color-theme-card-bg: var(--color-card-bg);
+}
+
+/* Utilities */
+.terminal-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.terminal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.terminal-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(1px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply the invert filter ONLY to themes that have dark backgrounds */
+[data-theme='dark'] iframe, 
+[data-theme='hacked'] iframe {
+    filter: invert(0.9) hue-rotate(180deg);
+}
+
+/* For light themes, do nothing (or reset to default) */
+[data-theme='light'] iframe {
+    filter: none;
+}

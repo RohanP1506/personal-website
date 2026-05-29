@@ -1,0 +1,53 @@
+<button 
+  id="theme-toggle-btn" 
+  class="px-3 py-1 bg-transparent border border-slate-900 rounded-xl text-xs font-mono text-slate-400 hover:text-white transition-all duration-300"
+>
+  SYS_THEME: TOGGLE
+</button>
+
+<script>
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  // Add this line to grab the header element
+  const statusSpan = document.getElementById("auth-status-span");
+
+  function updateUI(theme: string) {
+    if (toggleBtn) {
+      const displayTheme = theme === 'hacked' ? 'HACKED' : theme.toUpperCase();
+      toggleBtn.innerText = `SYS_THEME: ${displayTheme}_MODE`;
+      
+      if (theme === 'hacked') {
+        toggleBtn.classList.add('text-red-500', 'border-red-500');
+        // Update header when hacked
+        if (statusSpan) statusSpan.innerText = "HACKED";
+      } else {
+        toggleBtn.classList.remove('text-red-500', 'border-red-500');
+        // Update header when NOT hacked
+        if (statusSpan) statusSpan.innerText = "SUCCESS";
+      }
+    }
+  }
+
+  // Set initial state
+  const initialTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  updateUI(initialTheme);
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+      
+      // Cycle logic
+      let nextTheme = 'dark';
+      if (currentTheme === 'hacked') {
+        nextTheme = 'dark';
+      } else if (currentTheme === 'dark') {
+        nextTheme = 'light';
+      } else {
+        nextTheme = 'dark';
+      }
+
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('site_theme', nextTheme);
+      updateUI(nextTheme);
+    });
+  }
+</script>

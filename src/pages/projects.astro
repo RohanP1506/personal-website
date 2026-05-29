@@ -1,0 +1,393 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout>
+  <main
+    class="min-h-screen p-6 md:p-12 lg:p-16 max-w-7xl mx-auto flex flex-col justify-center"
+  >
+    <header
+      class="mb-12 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-theme-border pb-6"
+    >
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-theme-text font-mono">
+          PROJECT_DOSSIER_MATRIX
+        </h1>
+        <p class="text-theme-muted text-sm font-mono mt-1">
+          // Stuff I've built over the years.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <nav class="flex gap-6 text-sm font-mono text-theme-muted">
+          <a href="/" class="hover:text-theme-accent transition-colors"
+            >&lt;-- Return_To_Root</a
+          >
+          <a href="/about" class="hover:text-theme-accent transition-colors"
+            >./about</a
+          >
+          <a href="/contact" class="hover:text-theme-accent transition-colors"
+            >./contact</a
+          >
+        </nav>
+
+        <ThemeToggle />
+      </div>
+    </header>
+
+    <header class="mb-12 border-b border-theme-border pb-8 text-sm font-mono">
+      <div
+        class="flex flex-wrap items-center gap-2 bg-theme-accent-bg border border-theme-border p-1.5 rounded-xl text-xs max-w-lg"
+      >
+        <span class="text-theme-muted px-2 select-none">FILTER_BY_FOCUS:</span>
+        <button
+          class="filter-btn px-4 py-1.5 rounded-lg transition-all duration-200"
+          data-target="all">ALL</button
+        >
+        <button
+          class="filter-btn px-4 py-1.5 rounded-lg transition-all duration-200"
+          data-target="cybersecurity">CYBERSECURITY</button
+        >
+        <button
+          class="filter-btn px-4 py-1.5 rounded-lg transition-all duration-200"
+          data-target="fun">FOR_FUN!</button
+        >
+      </div>
+    </header>
+
+    <div class="space-y-6">
+      <div
+        class="project-card bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 grid grid-cols-1 md:grid-cols-3 gap-6"
+        data-type="fun"
+      >
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex gap-2 mb-4">
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >TYPESCRIPT</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >REACT</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >POSTGRESQL</span
+              >
+
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >PRISMA</span
+              >
+            </div>
+            <h2 class="text-xl font-bold text-theme-text mb-2 tracking-tight">
+              Bubble [ACTIVE DEVELOPMENT]
+            </h2>
+            <p class="text-theme-muted leading-relaxed text-sm">
+              Bubble is a non-linear group chat that leverages AI to show you
+              exactly what's relavent to you specifically. Plan events easily
+              via web app or iMessage extension.
+            </p>
+          </div>
+          <a
+            href="https://github.com/ACCbubble"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-4 px-4 py-2 border border-theme-border rounded-lg bg-theme-bg hover:border-theme-accent transition-colors duration-200 group w-fit"
+          >
+            <svg
+              class="w-4 h-4 fill-current text-theme-text group-hover:text-theme-accent"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+            <span
+              class="text-xs font-mono text-theme-text group-hover:text-theme-accent"
+              >View on GitHub</span
+            >
+          </a>
+        </div>
+        <div class="flex items-center justify-center md:col-span-1">
+          <img
+            src="Bubble.png"
+            alt="Bubble project thumbnail"
+            class="rounded-xl border border-theme-border w-full h-auto object-cover max-h-48 md:max-h-none min-h-[200px]"
+          />
+        </div>
+      </div>
+
+      <div
+        class="project-card bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 grid grid-cols-1 md:grid-cols-3 gap-6"
+        data-type="fun"
+      >
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex gap-2 mb-4">
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >PYTHON</span
+              >
+            </div>
+            <h2 class="text-xl font-bold text-theme-text mb-2 tracking-tight">
+              IR Vein Finder - TAMUHack 2026
+            </h2>
+            <p class="text-theme-muted leading-relaxed text-sm">
+              Custom vision processing code for a IR camera that visualizes the
+              veins in your arm, avoiding painful extra pricks at the doctor's
+              office. Designed using a Logitech USB webcam repurposed to see in
+              infrared. Winner of the TAMUHack 2026 Hardware Medical Device
+              Track.
+            </p>
+          </div>
+          <a
+            href="https://github.com/RohanP1506/IR-Vein-Finder"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-4 px-4 py-2 border border-theme-border rounded-lg bg-theme-bg hover:border-theme-accent transition-colors duration-200 group w-fit"
+          >
+            <svg
+              class="w-4 h-4 fill-current text-theme-text group-hover:text-theme-accent"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+            <span
+              class="text-xs font-mono text-theme-text group-hover:text-theme-accent"
+              >View on GitHub</span
+            >
+          </a>
+        </div>
+        <div class="flex items-center justify-center md:col-span-1">
+          <img
+            src="IRVeinFinder.png"
+            alt="IR Vein Finder project thumbnail"
+            class="rounded-xl border border-theme-border w-full h-auto object-cover max-h-48 md:max-h-none min-h-[200px]"
+          />
+        </div>
+      </div>
+
+      <div
+        class="project-card bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 grid grid-cols-1 md:grid-cols-3 gap-6"
+        data-type="fun"
+      >
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex gap-2 mb-4">
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >PYTHON</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >TYPESCRIPT</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >REACT</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >CHART.JS</span
+              >
+            </div>
+            <h2 class="text-xl font-bold text-theme-text mb-2 tracking-tight">
+              AstronautMD - TorchLight Summit Hackathon 2026
+            </h2>
+            <p class="text-theme-muted leading-relaxed text-sm">
+              An individualized astronaut health dashboard for the four
+              astronauts who flew to space on the SpaceX Inspiration4 mission,
+              the world's first all-civilian human spaceflight to orbit Earth.
+              Analyzes blood count, gene expression, immune signaling proteins,
+              and other biological data to assign risk scores to each astronaut,
+              and advises medical follow-ups to complete for each person
+              post-flight.
+            </p>
+          </div>
+          <a
+            href="https://github.com/RohanP1506/AstronautMD"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-4 px-4 py-2 border border-theme-border rounded-lg bg-theme-bg hover:border-theme-accent transition-colors duration-200 group w-fit"
+          >
+            <svg
+              class="w-4 h-4 fill-current text-theme-text group-hover:text-theme-accent"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+            <span
+              class="text-xs font-mono text-theme-text group-hover:text-theme-accent"
+              >View on GitHub</span
+            >
+          </a>
+        </div>
+        <div class="flex items-center justify-center md:col-span-1">
+          <img
+            src="AstronautMD.png"
+            alt="AstronautMD project thumbnail"
+            class="rounded-xl border border-theme-border w-full h-auto object-cover max-h-48 md:max-h-none min-h-[200px]"
+          />
+        </div>
+      </div>
+
+      <div
+        class="project-card bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 grid grid-cols-1 md:grid-cols-3 gap-6"
+        data-type="fun"
+      >
+        <div class="md:col-span-2 flex flex-col justify-between">
+          <div>
+            <div class="flex gap-2 mb-4">
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >HTML</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >CSS</span
+              >
+              <span
+                class="text-[10px] font-mono bg-theme-accent-bg px-2 py-0.5 rounded text-theme-accent border border-theme-accent/10"
+                >CHART.JS</span
+              >
+            </div>
+            <h2 class="text-xl font-bold text-theme-text mb-2 tracking-tight">
+              Crypto Comparer
+            </h2>
+            <p class="text-theme-muted leading-relaxed text-sm">
+              A web app that allows users to compare the historical prices of
+              two cryptocurrencies side by side using line graphs. I submitted
+              this for a software development competition in high school along
+              with friends, and it was my first project done outside of class
+              related to a real world concept.
+            </p>
+          </div>
+          <a
+            href="https://github.com/RohanP1506/Crypto-Comparer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 mt-4 px-4 py-2 border border-theme-border rounded-lg bg-theme-bg hover:border-theme-accent transition-colors duration-200 group w-fit"
+          >
+            <svg
+              class="w-4 h-4 fill-current text-theme-text group-hover:text-theme-accent"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+              ></path>
+            </svg>
+            <span
+              class="text-xs font-mono text-theme-text group-hover:text-theme-accent"
+              >View on GitHub</span
+            >
+          </a>
+        </div>
+        <div class="flex items-center justify-center md:col-span-1">
+          <img
+            src="CryptoComparer.png"
+            alt="Crypto Comparer project thumbnail"
+            class="rounded-xl border border-theme-border w-full h-auto object-cover max-h-48 md:max-h-none min-h-[200px]"
+          />
+        </div>
+      </div>
+      <div
+        class="project-card bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 grid grid-cols-1 md:grid-cols-3 gap-6 opacity-75"
+        data-type="cybersecurity"
+      >
+        <div
+          class="md:col-span-3 flex flex-col justify-center items-center text-center py-8"
+        >
+          <div class="mb-4 text-theme-accent">
+            <svg
+              class="w-12 h-12"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+              ></path>
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-theme-text mb-2 tracking-tight">
+            Cybersecurity Initiatives [IN_PROGRESS]
+          </h2>
+          <p class="text-theme-muted leading-relaxed text-sm max-w-md">
+            Currently building my cyber skills with projects. Stay tuned for CTF
+            write-ups and project cards!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Cast NodeList items explicitly to HTMLElements to satisfy TypeScript rules
+  const filters = document.querySelectorAll(
+    ".filter-btn",
+  ) as NodeListOf<HTMLButtonElement>;
+  const cards = document.querySelectorAll(
+    ".project-card",
+  ) as NodeListOf<HTMLDivElement>;
+
+  function clearActive() {
+    filters.forEach((btn) => {
+      btn.style.backgroundColor = "transparent";
+      btn.style.borderColor = "transparent";
+      btn.style.color = "var(--color-theme-muted)";
+    });
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      const accentColor = getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-accent")
+        .trim();
+      const accentBg = getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-accent-bg")
+        .trim();
+
+      clearActive();
+
+      button.style.backgroundColor = accentBg;
+      button.style.borderColor = accentColor;
+      button.style.color = accentColor;
+
+      const target = button.getAttribute("data-target");
+      cards.forEach((card) => {
+        const cardType = card.getAttribute("data-type");
+        if (target === "all" || cardType === target) {
+          card.classList.remove("hidden");
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+    });
+  });
+
+  // Safe initial trigger check
+  const defaultBtn = document.querySelector(
+    '[data-target="all"]',
+  ) as HTMLButtonElement | null;
+  if (defaultBtn) {
+    defaultBtn.click();
+  }
+</script>
