@@ -176,10 +176,7 @@ import Footer from "../components/Footer.astro";
     try {
       const response = await fetch('/api/contact.json', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
+        body: formData,
       });
 
       const result = await response.json();
