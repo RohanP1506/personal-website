@@ -22,12 +22,12 @@ export const POST: APIRoute = async ({ request }) => {
   // Send the email
   try {
     await resend.emails.send({
-      from: 'Portfolio <onboarding@resend.dev>', // Keep your verified sender
+      from: 'Website <onboarding@resend.dev>', // Keep your verified sender
       to: 'rohanapandit1506@gmail.com',
       // Using the user-provided subject, with a fallback if needed
-      subject: `[Portfolio] ${subject.toString()}`,
+      subject: `[Website Message] ${name} just sent you a message: ${subject.toString()}`,
       // Formatting the body to include the sender's details
-      text: `From: ${name}\nEmail: ${email}\n\nMessage:\n${message.toString()}`,
+      text: `Message:\n${message.toString()}\n\nEmail: ${email}`,
     });
     
     return new Response(JSON.stringify({ message: 'Success!' }), { status: 200 });
