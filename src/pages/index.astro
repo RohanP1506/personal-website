@@ -11,13 +11,13 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 <Layout>
   <div
     id="security-gate"
-    class="hidden fixed inset-0 bg-theme-bg flex flex-col items-center justify-center p-4 z-50 font-mono select-none transition-all duration-700 ease-in-out"
+    class="hidden fixed inset-0 h-[100dvh] bg-theme-bg flex flex-col items-center justify-center p-4 z-50 font-mono select-none transition-all duration-700 ease-in-out"
   >
     <div
       class="max-w-md w-full border border-theme-border bg-theme-card-bg rounded-2xl p-6 shadow-2xl relative overflow-hidden group hover:border-theme-accent/20 transition-colors"
     >
       <div
-        class="flex items-center justify-between border-b border-theme-border pb-3 mb-6 text-xs text-theme-muted"
+        class="flex items-center justify-between border-b border-theme-border pb-3 mb-6 text-xs md:text-sm text-theme-muted"
       >
         <span>CRITICAL_WALL_v1.0.4</span>
 
@@ -34,15 +34,15 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
         <button
           id="initialize-terminal-btn"
-          class="px-6 py-3 bg-theme-accent-bg border border-theme-accent/30 text-theme-accent font-bold text-sm rounded-xl hover:bg-theme-accent hover:text-theme-bg transition-all duration-300 shadow-[0_0_20px_var(--color-accent-bg)] active:scale-95 cursor-pointer"
+          class="pointer-events-auto px-8 py-4 bg-theme-accent-bg border border-theme-accent/30 text-theme-accent font-bold text-sm rounded-xl hover:bg-theme-accent hover:text-theme-bg transition-all duration-300 shadow-[0_0_20px_var(--color-accent-bg)] active:scale-95 cursor-pointer"
         >
           INITIALIZE_SHELL_LINK
         </button>
       </div>
 
-      <div id="gate-terminal-ui" class="hidden text-xs space-y-4">
+      <div id="gate-terminal-ui" class="hidden text-xs md:text-sm space-y-4">
         <div
-          class="bg-theme-bg border border-theme-border p-4 rounded-xl min-h-[140px] text-theme-text space-y-1.5 font-mono overflow-y-auto max-h-48"
+          class="bg-theme-bg border border-theme-border p-4 rounded-xl min-h-[140px] text-theme-text space-y-1.5 font-mono overflow-y-auto max-h-48 terminal-scroll-area"
           id="gate-output"
         >
           <p class="text-theme-muted">// Handshake pipeline open.</p>
@@ -67,6 +67,9 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
             class="flex-grow bg-transparent text-theme-text outline-none border-none p-0 focus:ring-0 caret-theme-accent"
             placeholder=""
             autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
           />
         </div>
       </div>
@@ -131,13 +134,13 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
         </div>
       </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div
           class="md:col-span-2 bg-theme-card-bg border border-theme-border rounded-2xl p-8 hover:border-theme-accent/20 transition-all duration-300 flex flex-col justify-between group"
         >
           <div>
             <div
-              class="text-xs font-mono text-theme-accent mb-4 tracking-widest"
+              class="text-xs md:text-sm font-mono text-theme-accent mb-4 tracking-widest"
             >
               // MISSION_MANIFEST
             </div>
@@ -201,7 +204,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
         </div>
 
         <div
-          class="bg-theme-card-bg border border-theme-border rounded-2xl p-6 hover:border-theme-accent/20 transition-all duration-300 font-mono text-xs flex flex-col justify-between min-h-[340px] cursor-text"
+          class="bg-theme-card-bg border border-theme-border rounded-2xl p-6 hover:border-theme-accent/20 transition-all duration-300 font-mono text-xs md:text-sm flex flex-col justify-between h-auto cursor-text"
           id="dashboard-terminal-card"
         >
           <div>
@@ -218,7 +221,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
             <div
               id="dash-terminal-output"
-              class="space-y-1.5 text-theme-text max-h-56 overflow-y-auto pr-1 selection:bg-theme-accent/30"
+              class="space-y-1.5 text-theme-text max-h-56 overflow-y-auto pr-1 selection:bg-theme-accent/30 terminal-scroll-area"
             >
               <p>
                 <span class="text-theme-accent">></span> ARCH: CORE_NODE_v4.0_V4
@@ -250,9 +253,12 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
               <input
                 type="text"
                 id="dash-terminal-input"
-                class="flex-grow bg-transparent text-theme-text outline-none border-none p-0 focus:ring-0 text-xs font-mono caret-theme-accent"
+                class="flex-grow bg-transparent text-theme-text outline-none border-none p-0 focus:ring-0 text-xs md:text-sm font-mono caret-theme-accent"
                 placeholder="Type 'help'..."
                 autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
               />
             </div>
 
@@ -281,13 +287,13 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
         </h3>
 
         <div
-          class="bg-theme-card-bg border border-theme-border rounded-2xl p-4 overflow-hidden flex justify-center"
+          class="bg-theme-card-bg border border-theme-border rounded-2xl p-2 md:p-4 overflow-x-auto"
         >
           <iframe
             src="https://ghchart.rshah.org/RohanP1506"
             title="GitHub Contributions"
-            class="w-full max-w-4xl h-auto"
-            style="min-height: 150px;"
+            class="w-[700px] md:w-full h-32"
+            style="border:none;"
           >
           </iframe>
         </div>
@@ -303,6 +309,20 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 </Layout>
 
 <script is:inline>
+  function enableMobileScroll(inputElement) {
+  if (!inputElement) return;
+
+  inputElement.addEventListener('focus', () => {
+    // The delay ensures the UI has finished shifting for the keyboard
+    setTimeout(() => {
+      inputElement.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+    }, 300);
+  });
+}
+
   function getSessionDuration() {
     const startTime = parseInt(
       sessionStorage.getItem("start_time") || Date.now().toString(),
@@ -362,7 +382,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
       setTimeout(() => {
         const p = document.createElement("p");
 
-        p.className = "text-theme-accent font-mono text-xs";
+        p.className = "text-theme-accent font-mono text-xs md:text-sm";
 
         p.innerText = `> ${line}`;
 
@@ -381,6 +401,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
     const terminalUi = document.getElementById("gate-terminal-ui");
 
     const gateInput = document.getElementById("gate-input");
+    enableMobileScroll(gateInput);
 
     const gateOutput = document.getElementById("gate-output");
 
@@ -541,6 +562,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
   function setupDashboardTerminal() {
     const dashInput = document.getElementById("dash-terminal-input");
+    enableMobileScroll(dashInput);
 
     const dashOutput = document.getElementById("dash-terminal-output");
 
