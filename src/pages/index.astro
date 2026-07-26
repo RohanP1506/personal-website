@@ -53,8 +53,8 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
           <p class="text-theme-text">
             Directive: Run '<span class="text-theme-accent font-bold"
-              >net_scan</span
-            >' to map local network gates.
+              >bypass --force</span
+            >' to authorize linkage.
           </p>
         </div>
 
@@ -387,8 +387,6 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
     const portfolioContent = document.getElementById("portfolio-content");
 
-    let authStage = "SCAN";
-
     if (!securityGate || !portfolioContent) return;
 
     if (sessionStorage.getItem("sys_clearance") === "granted") {
@@ -444,48 +442,7 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
             return;
           }
-
-          if (authStage === "SCAN") {
-            if (command === "net_scan") {
-              const scanLine1 = document.createElement("p");
-
-              scanLine1.className = "text-theme-muted mt-1";
-
-              scanLine1.innerHTML = "Mapping vectors... [0x3F] [0x9A] [0xBC]";
-
-              gateOutput.appendChild(scanLine1);
-
-              const scanLine2 = document.createElement("p");
-
-              scanLine2.className =
-                "text-amber-600 dark:text-amber-500 font-bold mt-1";
-
-              scanLine2.innerHTML =
-                "[FOUND] Port 4321 listening. Service: CORE_ARCHITECT_SERVICE";
-
-              gateOutput.appendChild(scanLine2);
-
-              const promptNext = document.createElement("p");
-
-              promptNext.className =
-                "text-theme-text mt-2 border-t border-theme-border pt-2 italic";
-
-              promptNext.innerHTML =
-                "Directive: Target port 4321 with command '<span class='text-theme-accent font-bold font-mono'>bypass --force</span>'";
-
-              gateOutput.appendChild(promptNext);
-
-              authStage = "BYPASS";
-            } else {
-              const err = document.createElement("p");
-
-              err.className = "text-red-600 dark:text-red-400 mt-1 font-bold";
-
-              err.innerHTML = `[ERROR] Invalid initialization script. Please execute 'net_scan'.`;
-
-              gateOutput.appendChild(err);
-            }
-          } else if (authStage === "BYPASS") {
+          
             if (command === "bypass --force") {
               const successMsg = document.createElement("p");
 
@@ -528,7 +485,6 @@ import ExternalLinkIcon from "../components/ExternalLinkIcon.astro";
 
               gateOutput.appendChild(err);
             }
-          }
 
           gateInput.value = "";
 
